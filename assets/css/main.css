@@ -238,3 +238,142 @@ figcaption {
     margin: 0 0 1rem;
   }
 }
+
+.pub-list {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.pub {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.pub:not(:has(.pub-thumb)) {
+  grid-template-columns: 1fr;
+}
+
+.pub-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: none;
+  border-radius: 16px;
+}
+
+.pub-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 0.35rem;
+}
+
+.pub-title a {
+  color: var(--fg);
+}
+
+.pub-title a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pub-body p {
+  margin: 0 0 0.15rem;
+  line-height: 1.4;
+}
+
+.pub-note {
+  color: var(--muted);
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.pill {
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  padding: 0.1rem 0.85rem;
+  border-radius: 999px;
+}
+
+.pill:hover {
+  text-decoration: none;
+  background: var(--fg);
+}
+
+@media (max-width: 520px) {
+  .pub {
+    grid-template-columns: 100px 1fr;
+    gap: 0.9rem;
+  }
+}
+
+.pub-authors,
+.pub-venue,
+.pub-note {
+  margin: 0 0 0.15rem;
+  line-height: 1.4;
+}
+
+.pub-authors a {
+  color: inherit;
+  border-bottom: 1px dotted var(--ink);
+}
+
+.pub-authors a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pub-header {
+  margin-bottom: 2rem;
+}
+
+.pub-header h1 {
+  font-size: clamp(1.7rem, 4.5vw, 2.2rem);
+  margin-bottom: 0.75rem;
+}
+
+.pub-header .pub-authors {
+  font-size: 1.15rem;
+  margin: 0 0 0.3rem;
+}
+
+.pub-header .pub-venue {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.pub-header .pub-links {
+  margin-top: 0.75rem;
+  gap: 0.4rem;
+}
+
+.pub-header .pill {
+  font-size: 0.75rem;
+  padding: 0 0.7rem;
+}
+
+/* figures in the write-up */
+article img {
+  display: block;
+  margin: 1.5rem 0;
+}
+
+img {
+  border: var(--border);
+  max-width: 100%;
+  height: auto;
+}

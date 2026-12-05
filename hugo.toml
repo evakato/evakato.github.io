@@ -1,6 +1,10 @@
 baseURL = 'https://evakato.com/'
 languageCode = 'en-us'
 title = 'e. kato'
+resampleFilter = "Lanczos"
+
+[params]
+  myName = "Eva Kato"
 
 [[menus.main]]
   name = "Home"

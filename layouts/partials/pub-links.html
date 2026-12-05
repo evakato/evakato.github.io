@@ -1,0 +1,7 @@
+{{ with .Params.links }}
+<div class="pub-links">
+  {{ range . }}<a class="pill" href="{{ .url }}" target="_blank" rel="noopener"
+    >{{ .name }}</a
+  >{{ end }}
+</div>
+{{ end }}

@@ -1,19 +1,15 @@
-{{ define "main" }}
-<article>
+{{ define "main" }} {{ with .Parent }}
+<p class="back"><a href="{{ .RelPermalink }}">← {{ .Title }}</a></p>
+{{ end }}
+
+<header class="pub-header">
   <h1>{{ .Title }}</h1>
+  {{ partial "authors.html" . }} {{ with .Params.venue }}
+  <p class="pub-venue"><em>{{ . }}</em></p>
+  {{ end }} {{ with .Params.note }}
+  <p class="pub-note">{{ . | markdownify }}</p>
+  {{ end }} {{ partial "pub-links.html" . }}
+</header>
 
-  {{ with .Params.cover }} {{ with $.Resources.GetMatch . }}
-  <img src="{{ .RelPermalink }}" alt="{{ $.Title }}" />
-  {{ end }} {{ end }}
-
-  <div class="project-links">
-    {{ with .Params.arxiv }}
-    <a href="{{ . }}" class="btn" target="_blank">arXiv</a>
-    {{ end }} {{ with .Params.external }}
-    <a href="{{ . }}" class="btn" target="_blank">Code</a>
-    {{ end }}
-  </div>
-
-  {{ .Content }}
-</article>
+<article>{{ .Content }}</article>
 {{ end }}

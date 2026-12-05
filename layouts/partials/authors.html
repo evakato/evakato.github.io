@@ -1,0 +1,18 @@
+{{ $page := . }}
+{{ $me := site.Params.myName | default "" }}
+{{ $links := site.Data.authors | default dict }}
+{{ with $page.Params.authors }}
+  <p class="pub-authors">
+    {{- range $i, $a := . -}}
+      {{- if $i }}, {{ end -}}
+      {{- $url := index $links $a -}}
+      {{- if eq $a $me -}}
+        <strong>{{ $a }}</strong>
+      {{- else if $url -}}
+        <a href="{{ $url }}" target="_blank" rel="noopener">{{ $a }}</a>
+      {{- else -}}
+        {{ $a }}
+      {{- end -}}
+    {{- end -}}
+  </p>
+{{ end }}
