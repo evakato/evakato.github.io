@@ -366,7 +366,6 @@ figcaption {
   padding: 0 0.7rem;
 }
 
-/* figures in the write-up */
 article img {
   display: block;
   margin: 1.5rem 0;
@@ -376,4 +375,15 @@ img {
   border: var(--border);
   max-width: 100%;
   height: auto;
+}
+
+.pub-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: none;
+  border-radius: 16px;
+  margin: 0;
 }

@@ -1,11 +1,12 @@
 ---
 title: "Simplification of locally refined gradient meshes"
+date: 2026-02-06
 cover: "thumbail.png"
 authors: ["Eva Kato", "Tim Ophelders", "Alex Telea", "Jiří Kosinka"]
-venue: "Graphical Models 2026"
+venue: "Graphical Models, 2026"
 note:
 links:
-  - name: "PDF"
+  - name: "Paper (PDF)"
     url: "https://evakato.com/simplification_of_locally_refined_gradient_meshes.pdf"
   - name: "ScienceDirect"
     url: "https://doi.org/10.1016/j.gmod.2026.101322"
