@@ -5,6 +5,7 @@ cover: "fmto_square.png"
 authors: ["Eva Kato", "Ningna Wang", "Silvia Sellán", "Shane Scott"]
 venue: "ACM Symposium on Computational Fabrication (SCF), Poster Session, 2026"
 note:
+math: true
 links:
   - name: "Abstract (PDF)"
     url: "https://evakato.com/sdf_separation_fmto_abstract.pdf"
@@ -15,3 +16,9 @@ links:
 ---
 
 More info coming soon.
+
+<!--
+$$
+\tilde{\rho}(\mathbf{x}) = H_\beta\big(\phi(\mathbf{x})\big) = \frac{1}{2}\Big(1 + \tanh\big(\beta\,\phi(\mathbf{x})\big)\Big)
+$$
+-->

@@ -6,6 +6,12 @@ resampleFilter = "Lanczos"
 [params]
   myName = "Eva Kato"
 
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]
+
 [[menus.main]]
   name = "Home"
   url = "/"
