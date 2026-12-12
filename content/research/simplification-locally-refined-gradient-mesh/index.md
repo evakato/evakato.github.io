@@ -1,5 +1,6 @@
 ---
 title: "Simplification of locally refined gradient meshes"
+group: "publication"
 date: 2026-02-06
 cover: "thumbail.png"
 authors: ["Eva Kato", "Tim Ophelders", "Alex Telea", "Jiří Kosinka"]

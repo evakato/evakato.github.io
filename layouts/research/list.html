@@ -1,8 +1,10 @@
-{{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ .Content }} {{ $me := site.Params.myName | default "" }}
+{{ define "main" }} {{ .Content }} {{ $pubs := slice }} {{ $projects := slice }}
+{{ range .Pages.ByDate.Reverse }} {{ if eq (.Params.group | default "project")
+"publication" }} {{ $pubs = $pubs | append . }} {{ else }} {{ $projects =
+$projects | append . }} {{ end }} {{ end }} {{ with $pubs }}
+<h2 class="section-title">publications</h2>
 <div class="pub-list">
-  {{ range .Pages.ByDate.Reverse }} {{ $page := . }}
+  {{ range . }} {{ $page := . }}
   <article class="pub">
     {{ with $page.Params.cover }} {{ with $page.Resources.GetMatch . }} {{ $img
     := .Fill "600x600 Lanczos Smart" }}
@@ -30,4 +32,37 @@
   </article>
   {{ end }}
 </div>
-{{ end }}
+{{ end }} {{ with $projects }}
+<h2 class="section-title">other projects</h2>
+<div class="tile-grid">
+  {{ range . }} {{ $p := . }}
+  <a
+    class="tile"
+    href="{{ $p.Params.link | default $p.RelPermalink }}"
+    {{
+    if
+    $p.Params.link
+    }}target="_blank"
+    rel="noopener"
+    {{
+    end
+    }}
+    title="{{ $p.Title }}"
+    aria-label="{{ $p.Title }}"
+  >
+    {{ with $p.Params.cover }} {{ with $p.Resources.GetMatch . }} {{ $img :=
+    .Fill "600x600 Lanczos Smart" }}
+    <img
+      src="{{ $img.RelPermalink }}"
+      width="{{ $img.Width }}"
+      height="{{ $img.Height }}"
+      alt="{{ $p.Title }}"
+      loading="lazy"
+    />
+    {{ end }} {{ else }}
+    <span class="tile-text">{{ $p.Title }}</span>
+    {{ end }}
+  </a>
+  {{ end }}
+</div>
+{{ end }} {{ end }}

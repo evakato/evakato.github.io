@@ -4,7 +4,7 @@ date: 2026-07-11
 location: "Tokyo, JP"
 ---
 
-Hello! I'm Eva.
+Hello! I'm Eva. I &lt;3 computer graphics
 
 Professionally, I'm a research engineer at the deep-tech startup [Braid](https://braid.tech/). I co-lead our geometry team, developing robust geometry processing software for our engine that automatically generates manufacturable engineering parts.
 
